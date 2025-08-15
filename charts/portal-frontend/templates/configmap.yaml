@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.app.name }}-configmap
+  namespace: {{ .Release.Namespace }}
+data:
+  KEYCLOAK_URL: {{ .Values.app.config.keycloakUrl }}
+  PORTAL_API: {{ .Values.app.config.portalApi }}
+  REDIRECT_URL: {{ .Values.app.config.RedirectUrl }}
+  CLIENT_ID: {{ .Values.app.config.clientId }}
+  REALM: {{ .Values.app.config.realm }}
+  {{- if .Values.app.config.appId }}
+  APP_ID: {{ .Values.app.config.appId }}
+  {{- end }}
+  {{- if .Values.app.config.portalUrl }}
+  PORTAL_URL: {{ .Values.app.config.portalUrl }}
+  {{- end }}
+  {{- if .Values.app.config.marketPlaceUrl }}
+  MARKETPLACE_URL: {{ .Values.app.config.marketPlaceUrl }}
+  {{- end }}
+  {{- if .Values.app.config.plmUrl }}
+  PLM_URL: {{ .Values.app.config.plmUrl }}
+  {{- end }}
+  SHOW_POST_LOGIN_TEXT: {{ .Values.app.config.showLoginText | quote }}

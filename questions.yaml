@@ -1,0 +1,197 @@
+labels:
+  io.cattle.role: project # options are cluster/project
+categories:
+- zdzw
+questions:
+# Portal API
+- variable: portal-api.image.privateRegistry.registryUser
+  default: 
+  type: string
+  required: true
+  description: "Registry username"
+  label: Registry username
+  group: "Portal API"
+- variable: portal-api.image.privateRegistry.registryPasswd
+  default: 
+  type: string
+  required: true
+  description: "Registry password"
+  label: Registry password
+  group: "Portal API"
+- variable: portal-api.image.tag
+  default: 1.2.0
+  type: string
+  required: false
+  description: "Docker image tag"
+  label: Image tag
+  group: "Portal API"
+- variable: portal-api.app.config.keycloakUrl
+  default: https://keycloak-zdzw.cloud.zdzw-project.com
+  type: string
+  required: true
+  description: "Keycloak URL"
+  label: Keycloak URL
+  group: "Portal API"
+- variable: portal-api.app.config.realm
+  default: zdzw
+  type: string
+  required: false
+  description: "Keycloak realm name"
+  label: Realm name
+  group: "Portal API"
+- variable: portal-api.app.config.clientId
+  default: testapp
+  type: string
+  required: false
+  description: "Keycloak Client Id value"
+  label: Client ID
+  group: "Portal API"
+- variable: portal-api.app.config.clientSecret
+  default: 
+  type: string
+  required: false
+  description: "Keycloak Client Secret"
+  label: Client secret
+  group: "Portal API"
+
+
+# Portal Frontend
+- variable: portal-frontend.image.privateRegistry.registryUser
+  default: 
+  type: string
+  required: true
+  description: "Registry username"
+  label: Registry username
+  group: "Portal Frontend"
+- variable: portal-frontend.image.privateRegistry.registryPasswd
+  default: 
+  type: string
+  required: true
+  description: "Registry pssword"
+  label: Registry password
+  group: "Portal Frontend"
+- variable: portal-frontend.image.tag
+  default: 1.5.1
+  type: string
+  required: false
+  description: "Image tag version"
+  label: Tag version
+  group: "Portal Frontend"
+- variable: portal-frontend.app.config.keycloakUrl
+  default: http://localhost:30400
+  type: string
+  required: true
+  description: "Keycloak URL"
+  label: Keycloak URL
+  group: "Portal Frontend"
+- variable: portal-frontend.app.config.portalApi
+  default: http://localhost:30300
+  type: string
+  required: true
+  description: "Portal API URL"
+  label: Portal API
+  group: "Portal Frontend"
+- variable: portal-frontend.app.config.RedirectUrl
+  default: http://localhost:30800/dashboard
+  type: string
+  required: false
+  description: "Redirect URL"
+  label: Redirect URL
+  group: "Portal Frontend"
+- variable: portal-frontend.app.config.realm
+  default: zdzw
+  type: string
+  required: false
+  description: ""
+  label: Keycloak realm
+  group: "Portal Frontend"
+# - variable: portal-frontend.app.config.appId
+#   default: ""
+#   type: string
+#   required: false
+#   description: ""
+#   label: Application ID
+#   group: "Portal Frontend"
+- variable: portal-frontend.app.config.portalUrl
+  default: https://portal-frontend-zdzw.cloud.zdzw-project.com
+  type: string
+  required: false
+  description: ""
+  label: Portal URL
+  group: "Portal Frontend"
+- variable: portal-frontend.app.config.marketPlaceUrl
+  default: https://marketplace-zdzw.cloud.zdzw-project.com
+  type: string
+  required: false
+  description: ""
+  label: Marketplace URL
+  group: "Portal Frontend"
+- variable: portal-frontend.app.config.plmUrl
+  default: https://productlicensemanager-zdzw.cloud.zdzw-project.com
+  type: string
+  required: false
+  description: ""
+  label: PLM Url
+  group: "Portal Frontend"
+- variable: portal-frontend.app.config.clientId
+  default: testbtn
+  type: string
+  required: true
+  description: ""
+  label: Keycloak Client ID
+  group: "Portal Frontend"
+
+
+# Keycloak
+- variable: keycloak.app.config.realm
+  default: zdzw
+  type: string
+  required: false
+  description: ""
+  label: Realm
+  group: "keycloak"
+- variable: keycloak.app.config.clientSecret
+  default: 
+  type: string
+  required: false
+  description: "Keycloak Client Secret"
+  label: Client Secret
+  group: "keycloak"
+- variable: keycloak.app.config.adminUsername
+  default: admin
+  type: string
+  required: false
+  description: "Keycloak Admin Username"
+  label: Admin Username
+  group: "keycloak"
+- variable: keycloak.app.config.adminPassword
+  default: 
+  type: password
+  required: false
+  description: ""
+  label: Keycloak Admin Password
+  group: "keycloak"
+
+
+# Postgres DB
+- variable: postgres.app.config.postgresUser
+  default: postgres
+  type: string
+  required: true
+  description: ""
+  label: Username
+  group: "Postgres DB"
+- variable: postgres.app.config.postgresPassword
+  default: 
+  type: password
+  required: true
+  description: ""
+  label: Password
+  group: "Postgres DB"
+- variable: postgres.app.config.postgresDB
+  default: keycloak
+  type: string
+  required: true
+  description: ""
+  label: Database Name
+  group: "Postgres DB"
